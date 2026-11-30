@@ -3,7 +3,7 @@ import './App.css'
 
 const storageKey = 'todolist.tasks'
 
-type Task = { id: string; title: string }
+type Task = { id: string; title: string; completed?: boolean }
 
 function readTasks(): Task[] {
   try {
@@ -19,6 +19,41 @@ export default function App() {
   const [title, setTitle] = useState('')
   const [error, setError] = useState('')
 
+  const [editingId, setEditingId] = useState<string | null>(null)
+  const [draft, setDraft] = useState('')
+  const [listError, setListError] = useState('')
+
+  function saveTasks(nextTasks: Task[]) {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(nextTasks))
+    } catch {
+      return false
+    }
+
+    setTasks(nextTasks)
+    return true
+  }
+
+  function updateTasks(nextTasks: Task[]) {
+    const saved = saveTasks(nextTasks)
+    setListError(saved ? '' : 'Não foi possível salvar a alteração. Tente novamente.')
+    return saved
+  }
+
+  function editTask(event: FormEvent<HTMLFormElement>, id: string) {
+    event.preventDefault()
+    const trimmedTitle = draft.trim()
+
+    if (!trimmedTitle) {
+      setListError('Digite um título para a tarefa.')
+      return
+    }
+
+    if (updateTasks(tasks.map((task) => task.id === id ? { ...task, title: trimmedTitle } : task))) {
+      setEditingId(null)
+    }
+  }
+
   function addTask(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const trimmedTitle = title.trim()
@@ -28,15 +63,12 @@ export default function App() {
       return
     }
 
-    const nextTasks = [...tasks, { id: crypto.randomUUID(), title: trimmedTitle }]
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(nextTasks))
-    } catch {
+    const nextTasks = [...tasks, { id: crypto.randomUUID(), title: trimmedTitle, completed: false }]
+    if (!saveTasks(nextTasks)) {
       setError('Não foi possível salvar a tarefa. Tente novamente.')
       return
     }
 
-    setTasks(nextTasks)
     setTitle('')
     setError('')
   }
@@ -61,14 +93,56 @@ export default function App() {
         </div>
         {error && <p id="task-error" role="alert">{error}</p>}
       </form>
+      {listError && <p role="alert">{listError}</p>}
       {tasks.length === 0 ? (
         <p className="empty">Nenhuma tarefa cadastrada.</p>
       ) : (
         <ul aria-label="Tarefas">
           {tasks.map((task) => (
             <li key={task.id}>
-              <span>{task.title}</span>
-              <span className="status">Pendente</span>
+              {editingId === task.id ? (
+                <form className="edit-task" onSubmit={(event) => editTask(event, task.id)}>
+                  <label htmlFor="edit-title">Editar título da tarefa</label>
+                  <div className="entry">
+                    <input id="edit-title" value={draft} onChange={(event) => {
+                      setDraft(event.target.value)
+                      setListError('')
+                    }} />
+                    <button type="submit">Salvar</button>
+                    <button type="button" onClick={() => {
+                      setEditingId(null)
+                      setListError('')
+                    }}>Cancelar</button>
+                  </div>
+                </form>
+              ) : (
+                <>
+                  <label className="task-title">
+                    <input
+                      type="checkbox"
+                      checked={task.completed === true}
+                      onChange={(event) => {
+                        const completed = event.target.checked
+                        updateTasks(tasks.map((item) => item.id === task.id ? { ...item, completed } : item))
+                      }}
+                    />
+                    {task.title}
+                  </label>
+                  <span className={task.completed ? 'status completed' : 'status'}>
+                    {task.completed ? 'Concluída' : 'Pendente'}
+                  </span>
+                  <div className="entry">
+                    <button type="button" aria-label={`Editar ${task.title}`} onClick={() => {
+                      setEditingId(task.id)
+                      setDraft(task.title)
+                      setListError('')
+                    }}>Editar</button>
+                    <button type="button" aria-label={`Remover ${task.title}`} onClick={() => {
+                      updateTasks(tasks.filter((item) => item.id !== task.id))
+                    }}>Remover</button>
+                  </div>
+                </>
+              )}
             </li>
           ))}
         </ul>

@@ -83,3 +83,31 @@ li {
   color: #654800;
   font-size: .875rem;
 }
+
+li {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.task-title {
+  display: flex;
+  flex: 1 1 10rem;
+  align-items: baseline;
+  gap: .5rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.task-title input {
+  flex: none;
+  margin: 0;
+}
+
+.edit-task {
+  width: 100%;
+}
+
+.status.completed {
+  background: #dcfce7;
+  color: #166534;
+}
