@@ -16,21 +16,20 @@ No PR da `TODO-3`, o teste confirmou que a lista já abria vazia antes da corre�
 
 | Issue | Tempo de ciclo | Espera em revisão | Achados do Reviewer | Runs de correção | Defeitos pós-merge |
 |---|---|---|---|---|---|
-| `TODO-1` | A preencher | A preencher | 0 | A preencher | Não verificado |
-| `TODO-2` | A preencher | A preencher | A preencher | A preencher | Não verificado |
-| `TODO-3` | A preencher | A preencher | A preencher | A preencher | Não verificado |
+| `TODO-1` | ≈ 13–14 min | Horários a confirmar | 0 | 0 | 0 observados |
+| `TODO-2` | ≈ 8–10 min | Horários a confirmar | 0 | 0 | 0 observados |
+| `TODO-3` | ≈ 7 min | Horários a confirmar | 0 | 0 | 0 observados |
 
-O parecer da `TODO-1` confirmou os três critérios de aceitação e recomendou o merge sem pedir alterações. Use os pareceres das outras duas issues para preencher seus achados.
+O tempo de ciclo vai da entrada em **In Progress** até **Done**. Os tempos acima são estimativas, pois os registros do Multica mostram horários relativos arredondados. Para a `TODO-1`, usei o horário da captura da execução inicial e o horário de merge para estimar o intervalo. Para a `TODO-2`, a primeira entrada em **In Progress** não aparece isolada na captura, então usei a criação e a entrada em **In Review** como limites para estimar quando o trabalho começou. Na `TODO-3`, as capturas registram a entrada em **In Progress** cerca de 41 minutos antes e a entrada em **Done** cerca de 34 minutos antes.
 
-- **Tempo de ciclo.** Em **Work → All issues**, abra a issue e procure em **Activity** a primeira entrada em **In Progress** e a entrada em **Done**. Subtraia os horários.
-- **Espera em revisão.** Anote o intervalo da entrada em **In Review** até seu comentário chamando o Reviewer. Se houve espera entre o parecer final e o pedido de merge, some também esse intervalo e registre o critério usado.
-- **Achados do Reviewer.** Conte as falhas identificadas nos pareceres antes do merge. Conte cada falha uma vez, mesmo se reaparecer em uma nova revisão.
-- **Runs de correção.** Abra o **Execution log** e conte as execuções do Engineer disparadas para corrigir achados. A implementação inicial, a revisão e o merge têm funções próprias no fluxo.
-- **Defeitos pós-merge.** Registre apenas os problemas encontrados depois de integrar o PR. Use `0` quando você verificar o resultado e não encontrar problemas.
+A espera em revisão soma dois intervalos, da entrada em **In Review** até o pedido ao Reviewer e do parecer final até o pedido de merge. Os horários desses eventos precisam ser confirmados com mais precisão no histórico de cada issue.
+
+Os três pareceres ficaram em **Ready to merge**, sem pedidos de alteração. Na `TODO-1`, o Reviewer conferiu a criação de tarefas, a rejeição de títulos vazios e a persistência no Edge com Playwright. Na `TODO-2`, conferiu se concluir, editar e remover continuavam valendo após remontar o app com os dados salvos. Na `TODO-3`, voltou à versão anterior para reproduzir a falha e executou o mesmo teste com a correção. O aluno relatou que não encontrou defeitos depois dos merges nem observou conflitos.
 
 ## Feedback e reflexão
 
-- **Feedback que virou regra.** Registre qual orientação precisou ser repetida e como foi incorporada às instruções do Engineer. Se nenhuma precisou ser repetida, registre esse resultado.
-- **Aprendizado pessoal.** Conte o que a revisão ajudou a verificar e compare o processo com o que você estima que levaria trabalhando sozinho no terminal. Use como exemplo uma das três issues.
+Não precisei repetir nenhuma orientação ao Engineer durante as três issues.
+
+Na minha experiência, foi bem mais rápido fazer a atividade com o Multica do que eu esperava levar trabalhando sozinho no terminal, e gostei bastante de usar a ferramenta. Na `TODO-3`, o Reviewer confirmou que o teste falhava pelo motivo certo antes da correção e passava depois. Isso me deu uma evidência clara para decidir pelo merge.
 
 [Exemplo guiado da Aula 14](https://paulossjunior.github.io/aula-extensao/curiosidades/orquestracao-e-observabilidade/#exemplo-guiado-todo-list-com-multica-individual)
