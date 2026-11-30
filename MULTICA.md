@@ -36,4 +36,6 @@ Não precisei repetir nenhuma orientação ao Engineer durante as três issues.
 
 Na minha experiência, foi bem mais rápido fazer a atividade com o Multica do que eu esperava levar trabalhando sozinho no terminal, e gostei bastante de usar a ferramenta. Na `TODO-3`, o Reviewer confirmou que o teste falhava pelo motivo certo antes da correção e passava depois. Isso me deu uma evidência clara para decidir pelo merge.
 
+Não encontrei defeitos depois dos merges. Como fiz este exercício apenas com o Multica, não consigo dizer se trabalhando sozinho teria encontrado mais ou menos defeitos.
+
 [Exemplo guiado da Aula 14](https://paulossjunior.github.io/aula-extensao/curiosidades/orquestracao-e-observabilidade/#exemplo-guiado-todo-list-com-multica-individual)
