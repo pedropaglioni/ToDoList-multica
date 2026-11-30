@@ -9,7 +9,8 @@ function readTasks(): Task[] {
   try {
     const saved: unknown = JSON.parse(localStorage.getItem(storageKey) ?? '[]')
     return Array.isArray(saved) ? saved : []
-  } catch {
+  } catch (error) {
+    console.error('Não foi possível ler as tarefas do localStorage.', error)
     return []
   }
 }
