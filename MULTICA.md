@@ -16,13 +16,17 @@ No PR da `TODO-3`, o teste confirmou que a lista já abria vazia antes da corre�
 
 | Issue | Tempo de ciclo | Espera em revisão | Achados do Reviewer | Runs de correção | Defeitos pós-merge |
 |---|---|---|---|---|---|
-| `TODO-1` | ≈ 13–14 min | Horários a confirmar | 0 | 0 | 0 observados |
-| `TODO-2` | ≈ 8–10 min | Horários a confirmar | 0 | 0 | 0 observados |
-| `TODO-3` | ≈ 7 min | Horários a confirmar | 0 | 0 | 0 observados |
+| `TODO-1` | 13 min 11 s | 8 min 23 s | 0 | 0 | 0 observados |
+| `TODO-2` | 10 min 14 s | 5 min 46 s | 0 | 0 | 0 observados |
+| `TODO-3` | 8 min 04 s | 3 min 28 s | 0 | 0 | 0 observados |
 
-O tempo de ciclo vai da entrada em **In Progress** até **Done**. Os tempos acima são estimativas, pois os registros do Multica mostram horários relativos arredondados. Para a `TODO-1`, usei o horário da captura da execução inicial e o horário de merge para estimar o intervalo. Para a `TODO-2`, a primeira entrada em **In Progress** não aparece isolada na captura, então usei a criação e a entrada em **In Review** como limites para estimar quando o trabalho começou. Na `TODO-3`, as capturas registram a entrada em **In Progress** cerca de 41 minutos antes e a entrada em **Done** cerca de 34 minutos antes.
+Calculei os tempos com os registros do histórico do Multica, disponíveis com precisão de segundos. O tempo de ciclo vai da entrada em **In Progress** à entrada em **Done**.
 
-A espera em revisão soma dois intervalos, da entrada em **In Review** até o pedido ao Reviewer e do parecer final até o pedido de merge. Os horários desses eventos precisam ser confirmados com mais precisão no histórico de cada issue.
+A espera em revisão soma o tempo da entrada em **In Review** até o pedido ao Reviewer e o tempo entre o parecer **Ready to merge** e o pedido de merge.
+
+- `TODO-1` — 4 min 01 s até chamar o Reviewer e 4 min 22 s entre o parecer e o pedido de merge.
+- `TODO-2` — 3 min 33 s até chamar o Reviewer e 2 min 13 s entre o parecer e o pedido de merge.
+- `TODO-3` — 1 min 28 s até chamar o Reviewer e 2 min 00 s entre o parecer e o pedido de merge.
 
 Os três pareceres ficaram em **Ready to merge**, sem pedidos de alteração. Na `TODO-1`, o Reviewer conferiu a criação de tarefas, a rejeição de títulos vazios e a persistência no Edge com Playwright. Na `TODO-2`, conferiu se concluir, editar e remover continuavam valendo após remontar o app com os dados salvos. Na `TODO-3`, voltou à versão anterior para reproduzir a falha e executou o mesmo teste com a correção. O aluno relatou que não encontrou defeitos depois dos merges nem observou conflitos.
 
