@@ -1,0 +1,14 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #17243a;
+  background: #f1f5f9;
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+}
+
+button, input {
+  font: inherit;
+}
